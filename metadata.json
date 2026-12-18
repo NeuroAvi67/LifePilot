@@ -1,0 +1,6 @@
+{
+  "name": "LIFEPILOT",
+  "description": "Think clearly. Decide better. Take action. An everyday problem-solving, decision analysis, and action-planning platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
