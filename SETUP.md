@@ -24,8 +24,26 @@ By default, LIFEPILOT runs cleanly with browser `localStorage` persistence and i
 3. Optional Edge Function: deploy `supabase/functions/analyze-problem/index.ts` via `supabase functions deploy analyze-problem`.
 4. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to `.env` (never add a service-role key to frontend env vars).
 
-## GitHub Pages Deployment
+## GitHub Pages Deployment (`NeuroAvi67/LifePilot`)
 
-1. Enable **Pages > Build and deployment > GitHub Actions** in your repository settings.
-2. Push to `main`. The workflow at `.github/workflows/deploy.yml` runs unit tests, type-checks, builds `dist/`, and deploys automatically.
-3. If deploying under a repository subpath (e.g., `/lifepilot/`), set `base: '/lifepilot/'` inside `vite.config.ts`.
+- Repository: `https://github.com/NeuroAvi67/LifePilot`
+- Live URL (once deployed): `https://neuroavi67.github.io/LifePilot/`
+
+### Steps
+
+1. Push this project to `https://github.com/NeuroAvi67/LifePilot` on the `main` branch.
+   ```bash
+   git init
+   git add .
+   git commit -m "Deploy LIFEPILOT"
+   git branch -M main
+   git remote add origin https://github.com/NeuroAvi67/LifePilot.git
+   git push -u origin main
+   ```
+2. On GitHub, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
+3. The workflow at `.github/workflows/deploy.yml` runs automatically on every push to `main`, builds with `VITE_BASE_PATH=/LifePilot/`, adds `.nojekyll` and `404.html`, and publishes to `https://neuroavi67.github.io/LifePilot/`.
+4. No environment variables or secrets are required for GitHub Pages deployment (the app runs fully with local browser storage).
+5. To test the exact GitHub Pages build locally before pushing, run:
+   ```bash
+   npm run build:pages
+   ```
